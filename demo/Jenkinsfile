@@ -1,0 +1,25 @@
+pipeline {
+    agent {
+        node {
+            label "agent-slave-node"
+        }
+    }
+
+    tools {
+       jdk "java-21" //name of java e.g - JAVA_HOME
+       maven "maven-3.9.11" //name of maven e.g - M2_HOME
+    }
+    stages {
+        stage('Sample of maven project') {
+            steps {
+                echo 'Hello from Jenkins Pipeline!'
+                dir('demo') { // <-- folder where pom.xml lives
+                    sh 'pwd'
+                    sh 'ls -l'
+                    echo 'Building Maven project in demo folder...'
+                    sh 'mvn clean install'
+                }
+            }
+        }
+    }
+}
